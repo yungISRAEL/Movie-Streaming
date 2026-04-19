@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <title>Movie Streaming Website</title>
+    <style>
+        body {
+            margin: 0;
+            background: #000;
+        }
+
+        .top-nav {
+            padding: 16px 0;
+        }
+
+        .top-nav .container-fluid {
+            max-width: 1320px;
+        }
+
+        .top-nav .navbar-brand {
+            color: #f5f5f5;
+            font-size: 2.3rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            line-height: 1;
+            margin-right: 20px;
+        }
+
+        .top-nav .navbar-brand:hover,
+        .top-nav .navbar-brand:focus {
+            color: #f5f5f5;
+        }
+
+        .top-nav .navbar-nav {
+            gap: 28px;
+        }
+
+        .top-nav .nav-link {
+            color: #f5f5f5;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: color 0.2s ease;
+            padding: 6px 0;
+        }
+
+        .top-nav .nav-link.active,
+        .top-nav .nav-link:hover,
+        .top-nav .nav-link:focus {
+            color: #ffb320;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .search-wrap {
+            position: relative;
+        }
+
+        .search-wrap input {
+            width: 330px;
+            height: 48px;
+            border: none;
+            border-radius: 999px;
+            padding: 0 56px 0 18px;
+            color: #ffffff;
+            background: linear-gradient(90deg, #6f7480 0%, #9ca0a9 55%, #c4b095 100%);
+            outline: none;
+        }
+
+        .search-wrap input::placeholder {
+            color: #f3f3f3;
+            opacity: 1;
+        }
+
+        .search-wrap input:focus {
+            box-shadow: 0 0 0 2px rgba(255, 179, 32, 0.45);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid #ffb320;
+            pointer-events: none;
+        }
+
+        .search-icon::before {
+            content: "";
+            position: absolute;
+            width: 11px;
+            height: 11px;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            top: 8px;
+            left: 8px;
+        }
+
+        .search-icon::after {
+            content: "";
+            position: absolute;
+            width: 8px;
+            border-top: 2px solid #ffffff;
+            transform: rotate(45deg);
+            top: 19px;
+            left: 18px;
+        }
+
+        .btn-start {
+            background: #ffb320;
+            color: #ffffff;
+            border: none;
+            border-radius: 14px;
+            height: 52px;
+            padding: 0 26px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .btn-start:hover,
+        .btn-start:focus {
+            background: #f1a400;
+            color: #ffffff;
+        }
+
+        .top-nav .navbar-toggler {
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .top-nav .navbar-toggler-icon {
+            filter: invert(1);
+        }
+
+        @media (max-width: 992px) {
+            .top-nav .navbar-nav {
+                gap: 8px;
+                margin: 10px 0;
+            }
+
+            .nav-right {
+                display: grid;
+                gap: 10px;
+                justify-items: start;
+                margin-bottom: 8px;
+            }
+
+            .search-wrap input {
+                width: min(330px, 86vw);
+            }
+        }
+
+        #background-img {
+            background-image: url(image/Rectangle\ 20.png);
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            min-height: 760px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin-left: 48px;
+            margin-top: 120px;
+            color: #f3f3f3;
+        }
+
+        .hero-title {
+            margin: 0;
+            font-size: clamp(3rem, 5.3vw, 4.6rem);
+            font-weight: 600;
+            line-height: 0.95;
+            text-transform: lowercase;
+            letter-spacing: 0.01em;
+        }
+
+        .hero-description {
+            margin-top: 20px;
+            max-width: 1400px;
+            font-size: clamp(1rem, 1.4vw, 1.55rem);
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 400;
+        }
+
+        .hero-meta {
+            margin-top: 14px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+            font-size: clamp(1.05rem, 1.6vw, 1.8rem);
+            font-weight: 500;
+        }
+
+        .hero-meta-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero-meta-icon {
+            color: #ffb320;
+            font-size: 0.95em;
+            line-height: 1;
+        }
+
+        .hero-actions {
+            margin-top: 66px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .hero-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            height: 52px;
+            padding: 0 22px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-size: 1.8rem;
+            font-weight: 500;
+            line-height: 1;
+            transition: transform 0.2s ease;
+        }
+
+        .hero-btn:hover,
+        .hero-btn:focus {
+            transform: translateY(-1px);
+        }
+
+        .hero-btn.primary {
+            background: #ffb320;
+            border: 2px solid #ffb320;
+            color: #ffffff;
+        }
+
+        .hero-btn.secondary {
+            border: 2px solid rgba(255, 255, 255, 0.58);
+            color: #ffffff;
+            background: transparent;
+        }
+
+        .hero-play {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 18px;
+            border: 2px solid currentColor;
+            border-radius: 50%;
+            font-size: 10px;
+        }
+
+        .hero-posters {
+            position: absolute;
+            right: 42px;
+            bottom: 24px;
+            display: flex;
+            align-items: flex-end;
+            gap: 14px;
+        }
+
+        .hero-poster {
+            width: 112px;
+            height: 132px;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 12px 22px rgba(0, 0, 0, 0.35);
+        }
+
+        .hero-poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero-poster.active {
+            width: 176px;
+            height: 192px;
+            border: 4px solid rgba(255, 255, 255, 0.92);
+        }
+
+        @media (max-width: 1100px) {
+            .hero-content {
+                margin: 90px 24px 0;
+            }
+
+            .hero-posters {
+                right: 24px;
+                bottom: 18px;
+            }
+        }
+
+        @media (max-width: 860px) {
+            #background-img {
+                height: auto;
+                min-height: 100vh;
+            }
+
+            .hero-content {
+                margin: 68px 18px 0;
+                max-width: 100%;
+            }
+
+            .hero-btn {
+                font-size: 1.3rem;
+                height: 48px;
+            }
+
+            .hero-posters {
+                position: static;
+                margin: 30px 18px 24px;
+                justify-content: flex-end;
+                flex-wrap: wrap;
+            }
+
+            .hero-poster,
+            .hero-poster.active {
+                width: 98px;
+                height: 116px;
+                border-width: 2px;
+            }
+        }
+
+        .genres-section {
+            background: #000;
+            padding: 22px 0 28px;
+        }
+
+        .genres-container,
+        .new-release-section,
+        .top10-section,
+        .now-watching-section {
+            max-width: 1420px;
+            width: 100%;
+            margin: 0 auto;
+            padding-left: 48px;
+            padding-right: 48px;
+        }
+
+        @media (max-width: 900px) {
+            .genres-container,
+            .new-release-section,
+            .top10-section,
+            .now-watching-section {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+        }
+
+        .genres-heading {
+            margin: 0 0 24px;
+            color: #f1f1f1;
+            font-size: clamp(2.4rem, 3.1vw, 3.2rem);
+            font-weight: 600;
+            line-height: 1;
+        }
+
+        .genres-track {
+            display: flex;
+            gap: 24px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+        }
+
+        .genres-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .genre-card {
+            position: relative;
+            flex: 0 0 400px;
+            height: 310px;
+            border-radius: 24px;
+            background: #474747;
+            overflow: visible;
+        }
+
+        .genre-title {
+            position: absolute;
+            top: 24px;
+            left: 40px;
+            z-index: 4;
+            margin: 0;
+            color: #f0eee6;
+            font-size: 2rem;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+        }
+
+        .genre-wave {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            opacity: 0.9;
+            z-index: 1;
+        }
+
+        .genre-stack {
+            position: absolute;
+            left: 50%;
+            bottom: -18px;
+            transform: translateX(-50%);
+            width: 270px;
+            height: 230px;
+            z-index: 5;
+        }
+
+        .genre-poster {
+            position: absolute;
+            width: 122px;
+            height: 160px;
+            border-radius: 19px;
+            object-fit: cover;
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+        }
+
+        .genre-poster.left {
+            left: 28px;
+            bottom: 24px;
+            transform: rotate(-30deg);
+            z-index: 1;
+        }
+
+        .genre-poster.center {
+            left: 78px;
+            bottom: 0;
+            transform: rotate(0deg);
+            z-index: 3;
+        }
+
+        .genre-poster.right {
+            right: 20px;
+            bottom: 24px;
+            transform: rotate(30deg);
+            z-index: 2;
+        }
+
+        @media (max-width: 900px) {
+            .genres-section {
+                padding: 16px 0 22px;
+            }
+
+            .genre-card {
+                flex-basis: 340px;
+                height: 270px;
+                border-radius: 20px;
+            }
+
+            .genre-title {
+                top: 18px;
+                left: 24px;
+                font-size: 1.6rem;
+            }
+
+            .genre-stack {
+                width: 214px;
+                height: 184px;
+                bottom: -14px;
+            }
+
+            .genre-poster {
+                width: 98px;
+                height: 128px;
+                border-radius: 14px;
+            }
+
+            .genre-poster.center {
+                left: 62px;
+            }
+
+            .genre-poster.left {
+                left: 20px;
+                bottom: 22px;
+            }
+
+            .genre-poster.right {
+                right: 16px;
+                bottom: 22px;
+            }
+        }
+
+        .new-release-section {
+            padding-top: 32px;
+        }
+
+        .new-release-heading {
+            margin: 0 0 20px;
+            color: #f1f1f1;
+            font-size: clamp(2rem, 2.8vw, 2.8rem);
+            font-weight: 600;
+            line-height: 1;
+        }
+
+        .new-release-track {
+            display: flex;
+            gap: 18px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+        }
+
+        .new-release-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .movie-card {
+            flex: 0 0 260px;
+            height: 330px;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .movie-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5);
+        }
+
+        @media (max-width: 900px) {
+            .new-release-section {
+                padding-top: 24px;
+            }
+
+            .new-release-heading {
+                margin: 0 0 16px;
+                font-size: 2rem;
+            }
+
+            .movie-card {
+                flex-basis: 200px;
+                height: 260px;
+                border-radius: 18px;
+            }
+
+            .new-release-track {
+                gap: 14px;
+            }
+        }
+
+        .top10-section {
+            padding: 14px 0 28px;
+        }
+
+        .top10-heading {
+            margin: 0 0 20px;
+            color: #f1f1f1;
+            font-size: clamp(2rem, 3vw, 2.8rem);
+            font-weight: 600;
+            line-height: 1;
+        }
+
+        .top10-track {
+            display: flex;
+            gap: 14px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            scrollbar-width: none;
+        }
+
+        .top10-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .top10-item {
+            position: relative;
+            flex: 0 0 380px;
+            height: 320px;
+            display: flex;
+            align-items: center;
+        }
+
+        .top10-rank {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 190px;
+            height: 290px;
+            background: radial-gradient(circle at 38% 50%, #ffc22f 0%, #ffb320 58%, #f5a300 100%);
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12.5rem;
+            font-weight: 600;
+            line-height: 1;
+            color: transparent;
+            -webkit-text-stroke: 2px rgba(243, 243, 243, 0.9);
+        }
+
+        .top10-poster {
+            position: relative;
+            width: 260px;
+            height: 320px;
+            margin-left: 95px;
+            border-radius: 22px;
+            overflow: hidden;
+            z-index: 2;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .top10-poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        @media (max-width: 900px) {
+            .top10-section {
+                padding: 10px 0 18px;
+            }
+
+            .top10-item {
+                flex-basis: 300px;
+                height: 250px;
+            }
+
+            .top10-rank {
+                width: 142px;
+                height: 228px;
+                font-size: 8.7rem;
+                -webkit-text-stroke: 1.8px rgba(243, 243, 243, 0.9);
+            }
+
+            .top10-poster {
+                width: 200px;
+                height: 250px;
+                margin-left: 74px;
+                border-radius: 16px;
+            }
+        }
+
+        .now-watching-section {
+            padding: 16px 0 20px;
+        }
+
+        .now-watching-heading {
+            margin: 0 0 16px;
+            color: #f1f1f1;
+            font-size: clamp(2.1rem, 3vw, 2.9rem);
+            font-weight: 600;
+            line-height: 1;
+        }
+
+        .now-watching-layout {
+            display: grid;
+            grid-template-columns: minmax(560px, 1.45fr) minmax(360px, 1fr);
+            gap: 34px;
+            align-items: center;
+        }
+
+        .now-watching-banner {
+            width: 100%;
+            height: 360px;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.38);
+        }
+
+        .now-watching-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .now-watching-info h3 {
+            margin: 0;
+            color: #f7f7f7;
+            font-size: clamp(2.3rem, 3.2vw, 3.2rem);
+            font-weight: 600;
+            text-transform: lowercase;
+            line-height: 0.98;
+        }
+
+        .now-watching-info p {
+            margin: 14px 0 0;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: clamp(1rem, 1.2vw, 1.45rem);
+            line-height: 1.5;
+            font-weight: 400;
+        }
+
+        .now-watching-meta {
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+            color: #f3f3f3;
+            font-size: clamp(1.1rem, 1.5vw, 1.9rem);
+            font-weight: 500;
+        }
+
+        .now-meta-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .now-meta-icon {
+            color: #ffb320;
+            font-size: 0.96em;
+            line-height: 1;
+        }
+
+        .btn-continue-watch {
+            margin-top: 22px;
+            border: 0;
+            height: 58px;
+            padding: 0 30px;
+            border-radius: 18px;
+            background: #ffb320;
+            color: #fff;
+            font-size: 1.9rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-continue-watch:hover,
+        .btn-continue-watch:focus {
+            background: #f1a400;
+            color: #fff;
+        }
+
+        .btn-watch-icon {
+            width: 18px;
+            height: 18px;
+            border: 2px solid currentColor;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            line-height: 1;
+        }
+
+        @media (max-width: 1100px) {
+            .now-watching-layout {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .now-watching-banner {
+                height: 320px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .now-watching-section {
+                padding: 10px 0 14px;
+            }
+
+            .now-watching-heading {
+                margin-bottom: 12px;
+            }
+
+            .now-watching-banner {
+                height: 240px;
+                border-radius: 18px;
+            }
+
+            .btn-continue-watch {
+                height: 50px;
+                font-size: 1.35rem;
+                border-radius: 14px;
+                padding: 0 20px;
+            }
+
+            .now-watching-meta {
+                gap: 18px;
+            }
+        }
+
+        .coming-soon-block {
+            margin-top: 30px;
+        }
+
+        .coming-soon-heading {
+            margin: 0 0 16px;
+            color: #f1f1f1;
+            font-size: clamp(2.1rem, 3vw, 2.9rem);
+            font-weight: 600;
+            line-height: 1;
+        }
+
+        .coming-soon-track {
+            display: flex;
+            gap: 18px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            scrollbar-width: none;
+        }
+
+        .coming-soon-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .coming-soon-card {
+            flex: 0 0 268px;
+            height: 286px;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.38);
+        }
+
+        .coming-soon-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        @media (max-width: 900px) {
+            .coming-soon-block {
+                margin-top: 20px;
+            }
+
+            .coming-soon-heading {
+                margin-bottom: 12px;
+            }
+
+            .coming-soon-card {
+                flex-basis: 210px;
+                height: 228px;
+                border-radius: 16px;
+            }
+
+            .coming-soon-track {
+                gap: 12px;
+            }
+        }
+
+        .site-footer {
+            margin-top: 34px;
+            background: #060913;
+            padding: 42px 40px 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 32px;
+        }
+
+        .footer-brand h3 {
+            margin: 0;
+            color: #f2f2f2;
+            font-size: 2.1rem;
+            font-weight: 600;
+            line-height: 1;
+        }
+
+        .footer-brand p {
+            margin: 18px 0 0;
+            max-width: 370px;
+            color: #ececec;
+            font-size: 1.2rem;
+            line-height: 1.42;
+            font-weight: 400;
+        }
+
+        .footer-social {
+            margin-top: 18px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .footer-social a {
+            color: #f2f2f2;
+            font-size: 1.3rem;
+            text-decoration: none;
+            line-height: 1;
+            transition: color 0.2s ease;
+        }
+
+        .footer-social a:hover,
+        .footer-social a:focus {
+            color: #ffb320;
+        }
+
+        .footer-col h4 {
+            margin: 0 0 16px;
+            color: #f2f2f2;
+            font-size: 1.5rem;
+            font-weight: 600;
+            line-height: 1;
+        }
+
+        .footer-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            gap: 11px;
+        }
+
+        .footer-links a {
+            color: #ececec;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 400;
+            line-height: 1.25;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover,
+        .footer-links a:focus {
+            color: #ffb320;
+        }
+
+        .footer-bottom {
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            color: #e8e8e8;
+            font-size: 1rem;
+            font-weight: 500;
+            line-height: 1;
+        }
+
+        @media (max-width: 1100px) {
+            .site-footer {
+                padding: 42px 24px 20px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 28px;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .footer-brand h3 {
+                font-size: 2.4rem;
+            }
+
+            .footer-brand p,
+            .footer-links a {
+                font-size: 1.3rem;
+            }
+
+            .footer-col h4 {
+                font-size: 1.65rem;
+            }
+
+            .footer-bottom {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="background-img">
+        <div>
+            <nav class="navbar navbar-expand-lg top-nav">
+                <div class="container-fluid">
+                    <a class="navbar-brand" href="#">Moviee</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" aria-expanded="false"
+                        aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
+                        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <a class="nav-link active" aria-current="page" href="#">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Movies</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Tv Shows</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Series</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Anime</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Pricing</a>
+                            </li>
+                        </ul>
+                        <form class="nav-right" role="search">
+                            <div class="search-wrap">
+                                <input type="search" placeholder="Search" aria-label="Search">
+                                <span class="search-icon" aria-hidden="true"></span>
+                            </div>
+                            <button class="btn btn-start" type="submit">Get Started</button>
+                        </form>
+                    </div>
+                </div>
+            </nav>
+        </div>
+        <section class="hero-content">
+            <h1 class="hero-title">sonic the hedgehog 3</h1>
+            <p class="hero-description">
+                Sonic the Hedgehog 3 is a 2024 film where Sonic, Knuckles, and Tails team up to face a new threat:
+                Shadow, a mysterious hedgehog with unique powers. To stop him and save the planet, they must form an
+                unexpected alliance. The film features Keanu Reeves as the voice of Shadow. It's the third installment
+                in the Sonic movie franchise, following Sonic the Hedgehog (2020) and Sonic the Hedgehog 2 (2022).
+            </p>
+
+            <div class="hero-meta" aria-label="movie details">
+                <span class="hero-meta-item"><span class="hero-meta-icon">&#9734;</span>4.7</span>
+                <span class="hero-meta-item"><span class="hero-meta-icon">&#9716;</span>1h 49m</span>
+                <span class="hero-meta-item"><span class="hero-meta-icon">&#128197;</span>2024</span>
+                <span class="hero-meta-item"><span class="hero-meta-icon">&#10003;</span>PG 13</span>
+            </div>
+
+            <div class="hero-actions">
+                <a class="hero-btn primary" href="#">Watch Movie <span class="hero-play">&#9654;</span></a>
+                <a class="hero-btn secondary" href="#">Watch Trailer <span class="hero-play">&#9654;</span></a>
+            </div>
+        </section>
+
+        <div class="hero-posters" aria-label="movie posters">
+            <div class="hero-poster active"><img src="image/Rectangle 6 (1).png" alt="Sonic poster"></div>
+            <div class="hero-poster"><img src="image/Rectangle 3.png" alt="Astronaut poster"></div>
+            <div class="hero-poster"><img src="image/Rectangle 4 (1).png" alt="Spider-Man poster"></div>
+            <div class="hero-poster"><img src="image/Rectangle 5 (1).png" alt="Anime poster"></div>
+        </div>
+    </div>
+
+    <section class="genres-section" aria-label="Genres">
+        <div class="genres-container">
+            <h2 class="genres-heading">Genres</h2>
+            <div class="genres-track">
+                <article class="genre-card">
+                    <h3 class="genre-title">Sci-Fi</h3>
+                    <img class="genre-wave" src="image/line-wave-background-gradient-style-template 1.png" alt="">
+                    <div class="genre-stack">
+                        <img class="genre-poster left" src="image/Rectangle 7.png" alt="Sci-Fi poster">
+                        <img class="genre-poster center" src="image/Rectangle 7 (1).png" alt="Sci-Fi poster">
+                        <img class="genre-poster right" src="image/Rectangle 7 (2).png" alt="Sci-Fi poster">
+                    </div>
+                </article>
+
+                <article class="genre-card">
+                    <h3 class="genre-title">Action</h3>
+                    <img class="genre-wave" src="image/line-wave-background-gradient-style-template 1.png" alt="">
+                    <div class="genre-stack">
+                        <img class="genre-poster left" src="image/Rectangle 7 (3).png" alt="Action poster">
+                        <img class="genre-poster center" src="image/Rectangle 7 (4).png" alt="Action poster">
+                        <img class="genre-poster right" src="image/Rectangle 7 (5).png" alt="Action poster">
+                    </div>
+                </article>
+
+                <article class="genre-card">
+                    <h3 class="genre-title">Animations</h3>
+                    <img class="genre-wave" src="image/line-wave-background-gradient-style-template 1.png" alt="">
+                    <div class="genre-stack">
+                        <img class="genre-poster left" src="image/Rectangle 7 (6).png" alt="Animation poster">
+                        <img class="genre-poster center" src="image/Rectangle 7 (8).png" alt="Animation poster">
+                        <img class="genre-poster right" src="image/Rectangle 7 (7).png" alt="Animation poster">
+                    </div>
+                </article>
+            </div>
+        </div>
+
+
+        <div class="new-release-section">
+            <h2 class="new-release-heading">New Release</h2>
+            <div class="new-release-track">
+                <div class="movie-card"><img src="image/Rectangle 15.png" alt="Movie poster"></div>
+                <div class="movie-card"><img src="image/Rectangle 15 (12).png" alt="Movie poster"></div>
+                <div class="movie-card"><img src="image/Rectangle 15 (13).png" alt="Movie poster"></div>
+                <div class="movie-card"><img src="image/Rectangle 15 (2).png" alt="Movie poster"></div>
+                <div class="movie-card"><img src="image/Rectangle 15 (3).png" alt="Movie poster"></div>
+                <div class="movie-card"><img src="image/Rectangle 15 (4).png" alt="Movie poster"></div>
+            </div>
+        </div>
+
+        <section class="top10-section" aria-label="Top 10 movies in 2025">
+            <h2 class="top10-heading">Top 10 movies in 2025</h2>
+            <div class="top10-track">
+                <article class="top10-item">
+                    <div class="top10-rank">1</div>
+                    <div class="top10-poster"><img src="image/Rectangle 15.png" alt="Rank 1 movie poster"></div>
+                </article>
+
+                <article class="top10-item">
+                    <div class="top10-rank">2</div>
+                    <div class="top10-poster"><img src="image/Rectangle 15 (4).png" alt="Rank 2 movie poster"></div>
+                </article>
+
+                <article class="top10-item">
+                    <div class="top10-rank">3</div>
+                    <div class="top10-poster"><img src="image/Rectangle 15 (5).png" alt="Rank 3 movie poster"></div>
+                </article>
+
+                <article class="top10-item">
+                    <div class="top10-rank">4</div>
+                    <div class="top10-poster"><img src="image/Rectangle 15 (6).png" alt="Rank 4 movie poster"></div>
+                </article>
+            </div>
+        </section>
+
+        <section class="now-watching-section" aria-label="Now Watching">
+            <h2 class="now-watching-heading">Now Watching</h2>
+            <div class="now-watching-layout">
+                <div class="now-watching-banner">
+                    <img src="image/Rectangle 16.png" alt="Spider-Man No Way Home banner">
+                </div>
+
+                <div class="now-watching-info">
+                    <h3>spider man no way home</h3>
+                    <p>
+                        Spider-Man: No Way Home focuses on Peter Parker's life after his identity as Spider-Man is
+                        revealed, causing chaos and bringing dangerous villains from other universes into the MCU.
+                        Desperate for help, Peter seeks Doctor Strange's assistance to make the world forget his
+                        identity, but the spell goes wrong, shattering the multiverse and unleashing familiar foes.
+                        Peter must then confront these villains, discover what it truly means to be Spider-Man, and
+                        protect his loved ones and the multiverse.
+                    </p>
+
+                    <div class="now-watching-meta" aria-label="movie details">
+                        <span class="now-meta-item"><span class="now-meta-icon">&#9733;</span>4.7</span>
+                        <span class="now-meta-item"><span class="now-meta-icon">&#9716;</span>1h 49m</span>
+                        <span class="now-meta-item"><span class="now-meta-icon">&#128197;</span>2024</span>
+                        <span class="now-meta-item"><span class="now-meta-icon">&#10003;</span>PG 13</span>
+                    </div>
+
+                    <button class="btn-continue-watch" type="button">
+                        Continue Watching <span class="btn-watch-icon">&#9654;</span>
+                    </button>
+                </div>
+            </div>
+
+            <section class="coming-soon-block" aria-label="Coming Soon">
+                <h2 class="coming-soon-heading">Coming Soon</h2>
+                <div class="coming-soon-track">
+                    <div class="coming-soon-card"><img src="image/Rectangle 15 (7).png" alt="Coming soon poster"></div>
+                    <div class="coming-soon-card"><img src="image/Rectangle 15 (8).png" alt="Coming soon poster"></div>
+                    <div class="coming-soon-card"><img src="image/Rectangle 15 (9).png" alt="Coming soon poster"></div>
+                    <div class="coming-soon-card"><img src="image/Rectangle 15 (10).png" alt="Coming soon poster"></div>
+                    <div class="coming-soon-card"><img src="image/Rectangle 15 (11).png" alt="Coming soon poster"></div>
+                </div>
+            </section>
+        </section>
+
+
+        <footer class="site-footer" aria-label="Site footer">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>Moviee</h3>
+                    <p>Discover the best movies, series, and exclusive originals. Stream anytime, anywhere.</p>
+                    <div class="footer-social" aria-label="social links">
+                        <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Featured Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Browse Movies</a></li>
+                        <li><a href="#">Browse Series</a></li>
+                        <li><a href="#">New Releases</a></li>
+                        <li><a href="#">Coming Soon</a></li>
+                        <li><a href="#">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Report an Issue</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Legal & Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Refund Policy</a></li>
+                        <li><a href="#">FAQ's</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <p class="footer-bottom">@2024, All Rights Reserved</p>
+        </footer>
+    </section>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+
+</html>
